@@ -1,19 +1,18 @@
 %undefine	_debugsource_packages
-%global		optflags %{optflags} -DPROTOBUF_USE_DLLS=1 -Wno-nan-infinity-disabled
+%global	optflags %{optflags} -DPROTOBUF_USE_DLLS=1 -Wno-nan-infinity-disabled
 
 Summary:	Music DJing software
 Name:		mixxx
-Version:		2.5.6
-Release:		6
+Version:	2.5.7
+Release:	1
 Group:		Sound/Players
-License:	GPLv2+
+License:	GPL-2.0-or-later
 Url:		https://www.mixxx.org/
 Source0:	https://github.com/mixxxdj/mixxx/archive/%{version}/%{name}-%{version}.tar.gz
 BuildRequires:		cmake >= 3.21
 BuildRequires:		icoutils
 BuildRequires:		imagemagick
 BuildRequires:		ninja
-#BuildRequires:	scons
 BuildRequires:		sed
 BuildRequires:		ffmpeg-devel
 BuildRequires:		ladspa-devel
@@ -94,10 +93,10 @@ BuildRequires:		pkgconfig(x11)
 BuildRequires:		pkgconfig(xext)
 BuildRequires:		pkgconfig(xkbcommon-x11)
 BuildRequires:		pkgconfig(zlib)
-Requires:	qt6-qtbase-sql-sqlite
+Requires:		qt6-qtbase-sql-sqlite
 
 %description
-Mixxx allows DJs to mix music live with a clean, simple interface. Futhermore,
+Mixxx allows DJs to mix music live with a clean, simple interface. Furthermore
 it has a number of key features to help DJs in the mix: beat estimation,
 parallel visual displays, and support for various DJ hardware controllers.
 It can be controlled through the GUI using the mouse, or by connecting MIDI
@@ -108,31 +107,30 @@ in text files.
 %files
 %doc README* LICENSE
 %{_bindir}/%{name}
-%{_iconsdir}/hicolor/*/apps/*
 %{_datadir}/%{name}/
-%{_datadir}/applications/org.mixxx.Mixxx.desktop
-%{_datadir}/metainfo/org.mixxx.Mixxx.metainfo.xml
+%{_datadir}/applications/org.%{name}.Mixxx.desktop
+%{_datadir}/metainfo/org.%{name}.Mixxx.metainfo.xml
+%{_iconsdir}/hicolor/*/apps/*
 %{_prefix}/lib/udev/rules.d/*
 
 #-----------------------------------------------------------------------------
 
 %prep
-%autosetup -n %{name}-%{version} -p1
+%autosetup -p1 -n %{name}-%{version}
 
 
 %build
-#setup_compile_flags
-#sed -i -e 's,CMAKE_CXX_STANDARD 17,CMAKE_CXX_STANDARD 20,g' CMakeLists.txt
 %cmake -G Ninja -DENGINEPRIME=OFF
 %ninja_build
 
 
 %install
 %ninja_install -C build
+
 rm -fr %{buildroot}%{_docdir}
 
 mkdir -p %{buildroot}%{_iconsdir}/hicolor/scalable/apps/
-install -m644 res/images/templates/ic_template_mixxx.svg %{buildroot}%{_iconsdir}/hicolor/scalable/apps/%{name}.svg
+install -m644 res/images/templates/ic_template_%{name}.svg %{buildroot}%{_iconsdir}/hicolor/scalable/apps/%{name}.svg
 
 # Not needed
 rm -rf %{buildroot}%{_datadir}/pixmaps
